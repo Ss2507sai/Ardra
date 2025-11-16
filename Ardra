@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ardra Dental Clinic - Invoice System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f9fafb;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #9333ea, #7e22ce);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            color: #e9d5ff;
+            font-size: 14px;
+        }
+        
+        .print-btn {
+            background: white;
+            color: #9333ea;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .print-btn:hover {
+            background: #faf5ff;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2937;
+            border-bottom: 3px solid #9333ea;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group.full {
+            grid-column: span 2;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: #9333ea;
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+        
+        thead {
+            background-color: #f3f4f6;
+        }
+        
+        th {
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        th.center { text-align: center; }
+        th.right { text-align: right; }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        td input, td select {
+            padding: 6px 8px;
+        }
+        
+        .add-btn {
+            background: #9333ea;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .add-btn:hover {
+            background: #7e22ce;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #dc2626;
+            cursor: pointer;
+            padding: 4px;
+        }
+        
+        .delete-btn:hover {
+            color: #991b1b;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .total-row {
+            background: #f9fafb;
+            font-weight: bold;
+        }
+        
+        .total-row td {
+            padding: 16px 12px;
+            font-size: 16px;
+        }
+        
+        .purple-text {
+            color: #9333ea;
+        }
+        
+        .summary {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 16px;
+        }
+        
+        .summary-row.total {
+            border-top: 2px solid #d1d5db;
+            padding-top: 12px;
+            margin-top: 8px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .green-text { color: #16a34a; }
+        .red-text { color: #dc2626; }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        .footer p:first-child {
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .container {
+                box-shadow: none;
+            }
+            input, select {
+                border: none !important;
+                padding: 2px 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>ARDRA DENTAL CLINIC</h1>
+                <p>https://ardradentalclinics.com/</p>
+            </div>
+            <button class="print-btn no-print" onclick="window.print()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print Invoice
+            </button>
+        </div>
+
+        <div class="content">
+            <!-- Invoice Details -->
+            <div class="section">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Invoice Number</label>
+                        <input type="text" id="invoiceNumber">
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="invoiceDate">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patient Details -->
+            <div class="section">
+                <h2 class="section-title">Patient Details</h2>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Patient Name</label>
+                        <input type="text" id="patientName">
+                    </div>
+                    <div class="form-group">
+                        <label>Guardian Name</label>
+                        <input type="text" id="guardianName">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Number</label>
+                        <input type="tel" id="contactNo">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email">
+                    </div>
+                    <div class="form-group full">
+                        <label>Address</label>
+                        <input type="text" id="address">
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="state">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment Details -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title" style="margin: 0;">Treatment Details</h2>
+                    <button class="add-btn no-print" onclick="addTreatment()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Add Treatment
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th class="center">Quantity</th>
+                            <th class="right">Rate (₹)</th>
+                            <th class="right">Amount (₹)</th>
+                            <th class="center no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="treatmentTable">
+                        <tr>
+                            <td><input type="text" placeholder="e.g., Root Canal Treatment" class="treatment-name" style="width: 100%;"></td>
+                            <td style="text-align: center;"><input type="number" value="1" min="1" class="treatment-qty" onchange="calculateAmount(this)" style="width: 80px; text-align: center;"></td>
+                            <td style="text-align: right;"><input type="number" value="0" min="0" class="treatment-rate" onchange="calculateAmount(this)" style="width: 100px; text-align: right;"></td>
+                            <td style="text-align: right; font-weight: 600;" class="treatment-amount">₹0</td>
+                            <td style="text-align: center;" class="no-print">
+                                <button class="delete-btn" onclick="removeTreatment(this)">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="total-row">
+                            <td colspan="3" style="text-align: right;">Total Amount:</td>
+                            <td style="text-align: right;" class="purple-text" id="totalAmount">₹0</td>
+                            <td class="no-print"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title" style="margin: 0;">Payment Details</h2>
+                    <button class="add-btn no-print" onclick="addPayment()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        Add Payment
+                    </button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment Method</th>
+                            <th>Reference ID</th>
+                            <th class="right">Amount (₹)</th>
+                            <th class="center no-print">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="paymentTable">
+                        <tr>
+                            <td>
+                                <select class="payment-method" style="width: 100%;">
+                                    <option value="">Select Method</option>
+                                    <option value="Cash">Cash</option>
+                                    <option value="Card">Card</option>
+                                    <option value="UPI">UPI</option>
+                                    <option value="Bank Transfer">Bank Transfer</option>
+                                    <option value="Cheque">Cheque</option>
+                                </select>
+                            </td>
+                            <td><input type="text" placeholder="Transaction/Reference ID" class="payment-ref" style="width: 100%;"></td>
+                            <td style="text-align: right;"><input type="number" value="0" min="0" class="payment-amount" onchange="calculateTotals()" style="width: 100px; text-align: right;"></td>
+                            <td style="text-align: center;" class="no-print">
+                                <button class="delete-btn" onclick="removePayment(this)">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"></polyline>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary">
+                <div class="summary-row">
+                    <span style="font-weight: 600;">Total Amount:</span>
+                    <span style="font-weight: bold;" id="summaryTotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span style="font-weight: 600;">Amount Paid:</span>
+                    <span style="font-weight: bold;" class="green-text" id="summaryPaid">₹0</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Balance Due:</span>
+                    <span id="summaryBalance">₹0</span>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Thank you for choosing Ardra Dental Clinic!</p>
+                <p style="margin-top: 8px;">For any queries, please visit: https://ardradentalclinics.com/</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize
+        document.getElementById('invoiceNumber').value = 'INV-' + Date.now();
+        document.getElementById('invoiceDate').value = new Date().toISOString().split('T')[0];
+
+        function calculateAmount(element) {
+            const row = element.closest('tr');
+            const qty = parseFloat(row.querySelector('.treatment-qty').value) || 0;
+            const rate = parseFloat(row.querySelector('.treatment-rate').value) || 0;
+            const amount = qty * rate;
+            row.querySelector('.treatment-amount').textContent = '₹' + amount.toLocaleString('en-IN');
+            calculateTotals();
+        }
+
+        function calculateTotals() {
+            let total = 0;
+            document.querySelectorAll('#treatmentTable tr').forEach(row => {
+                const qty = parseFloat(row.querySelector('.treatment-qty')?.value) || 0;
+                const rate = parseFloat(row.querySelector('.treatment-rate')?.value) || 0;
+                total += qty * rate;
+            });
+
+            let paid = 0;
+            document.querySelectorAll('#paymentTable tr').forEach(row => {
+                const amount = parseFloat(row.querySelector('.payment-amount')?.value) || 0;
+                paid += amount;
+            });
+
+            const balance = total - paid;
+
+            document.getElementById('totalAmount').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('summaryTotal').textContent = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('summaryPaid').textContent = '₹' + paid.toLocaleString('en-IN');
+            
+            const balanceElement = document.getElementById('summaryBalance');
+            balanceElement.textContent = '₹' + balance.toLocaleString('en-IN');
+            balanceElement.className = balance > 0 ? 'red-text' : 'green-text';
+        }
+
+        function addTreatment() {
+            const table = document.getElementById('treatmentTable');
+            const newRow = table.rows[0].cloneNode(true);
+            newRow.querySelector('.treatment-name').value = '';
+            newRow.querySelector('.treatment-qty').value = '1';
+            newRow.querySelector('.treatment-rate').value = '0';
+            newRow.querySelector('.treatment-amount').textContent = '₹0';
+            table.appendChild(newRow);
+        }
+
+        function removeTreatment(button) {
+            const table = document.getElementById('treatmentTable');
+            if (table.rows.length > 1) {
+                button.closest('tr').remove();
+                calculateTotals();
+            }
+        }
+
+        function addPayment() {
+            const table = document.getElementById('paymentTable');
+            const newRow = table.rows[0].cloneNode(true);
+            newRow.querySelector('.payment-method').value = '';
+            newRow.querySelector('.payment-ref').value = '';
+            newRow.querySelector('.payment-amount').value = '0';
+            table.appendChild(newRow);
+        }
+
+        function removePayment(button) {
+            const table = document.getElementById('paymentTable');
+            if (table.rows.length > 1) {
+                button.closest('tr').remove();
+                calculateTotals();
+            }
+        }
+    </script>
+</body>
+</html>
